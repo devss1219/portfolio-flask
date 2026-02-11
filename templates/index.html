@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{{ name }} | Portfolio</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+    
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  </head>
+
+  <body>
+    <header class="header">
+      <a href="#home" class="logo">It's me <span>Shobhit</span></a>
+      
+      <div class="menu-toggle" id="menu-toggle">
+        <i class='bx bx-menu'></i>
+      </div>
+
+      <nav class="navbar" id="navbar">
+        <a href="#home" class="active">Home</a>
+        <a href="#education">Education</a>
+        <a href="#services">Work</a>
+        <a href="#testimonials">Testimonials</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <section class="home" id="home">
+      <div class="home-content">
+        
+        {% if cname %}
+          <div class="lion-badge" style="background: linear-gradient(45deg, #ff416c, #ff4b1f); padding: 5px 15px; border-radius: 20px; font-weight: bold; display: inline-block; margin-bottom: 15px; box-shadow: 0 0 15px rgba(255, 75, 31, 0.6);">🦁 {{ cname }} Member</div>
+        {% endif %}
+
+        <h1>Hi, It's <span>{{ name }}</span></h1>
+        
+        <h3 id="typewriter" class="typewriter"></h3>
+
+        <p>
+          I’m a passionate developer with a strong interest in building
+          intelligent and scalable solutions. My key areas of expertise include
+          AI, Machine Learning, and Full-Stack development using the MERN stack.
+        </p>
+
+        <div class="social-icons">
+             <a href="https://www.linkedin.com/in/shobhit-saxena-1219-s" target="_blank"><i class='bx bxl-linkedin'></i></a>
+             <a href="https://github.com/devss1219" target="_blank"><i class='bx bxl-github'></i></a>
+             <a href="https://www.instagram.com/shobhitsaxena07" target="_blank"><i class='bx bxl-instagram'></i></a>
+        </div>
+
+        <div class="btn-group">
+          <a href="#contact" class="btn">Contact Me</a>
+          <a href="{{ url_for('static', filename='cv.pdf') }}" class="btn-cv" download>
+            <i class='bx bxs-download'></i> Download CV
+          </a>
+        </div>
+
+      </div>
+
+      <div class="home-image">
+        <img src="{{ url_for('static', filename='images/my1.jpg') }}" alt="Profile Image" />
+      </div>
+    </section>
+
+    <section class="education" id="education">
+      <div class="section-header">
+        <h2 class="section-title">My <span>Education</span></h2>
+        <div class="section-divider"></div>
+      </div>
+
+      <div class="timeline-container">
+        <div class="timeline-item left">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <div class="timeline-date">2021</div>
+            <h3>High School (10th)</h3>
+            <p>Built strong fundamentals in Computer Science basics.</p>
+            <div class="tech-stack">
+              <span class="tech-pill">Basic Java</span>
+              <span class="tech-pill">Logic</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="timeline-item right">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <div class="timeline-date">2022 - 2023</div>
+            <h3>Intermediate (12th)</h3>
+            <p>Focused on Physics, Maths, and Core Java Programming.</p>
+            <div class="tech-stack">
+              <span class="tech-pill">Java OOPs</span>
+              <span class="tech-pill">Data Structures</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="timeline-item left">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <div class="timeline-date">2023 - Present</div>
+            <h3>B.Tech (CSE)</h3>
+            <p>Specializing in Full Stack Development & AI at Invertis University.</p>
+            <div class="tech-stack">
+              <span class="tech-pill">MERN Stack</span>
+              <span class="tech-pill">Python</span>
+              <span class="tech-pill">Generative AI</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+    <section class="services" id="services">
+      <div class="section-header">
+        <h2 class="section-title">My <span>Work</span></h2>
+        <p class="section-subtitle" style="color: #aaa; margin-bottom: 2rem;">Select a category to view projects</p>
+        <div class="section-divider"></div>
+      </div>
+
+      <div class="services-container" style="display: flex; justify-content: center; gap: 2rem; flex-wrap: wrap;">
+        
+        <div class="service-box" style="background: rgba(0,0,0,0.5); border: 1px solid #00ffff; padding: 2rem; border-radius: 15px; text-align: center; width: 300px;">
+          <div class="service-icon" style="font-size: 3rem; color: #00ffff; margin-bottom: 1rem;"><i class='bx bx-globe'></i></div>
+          <h3 style="font-size: 1.8rem; margin-bottom: 1rem;">Web Development</h3>
+          <p style="font-size: 1.4rem; color: #ccc; margin-bottom: 1.5rem;">Full Stack MERN applications and responsive websites.</p>
+          <a href="{{ url_for('web_projects') }}" class="btn">View Web Dev</a>
+        </div>
+
+        <div class="service-box" style="background: rgba(0,0,0,0.5); border: 1px solid #00ffff; padding: 2rem; border-radius: 15px; text-align: center; width: 300px;">
+          <div class="service-icon" style="font-size: 3rem; color: #00ffff; margin-bottom: 1rem;"><i class='bx bx-brain'></i></div>
+          <h3 style="font-size: 1.8rem; margin-bottom: 1rem;">AI & ML</h3>
+          <p style="font-size: 1.4rem; color: #ccc; margin-bottom: 1.5rem;">Machine Learning models and AI applications.</p>
+          <a href="{{ url_for('ml_projects') }}" class="btn">View AI/ML</a>
+        </div>
+
+        <div class="service-box" style="background: rgba(0,0,0,0.5); border: 1px solid #00ffff; padding: 2rem; border-radius: 15px; text-align: center; width: 300px;">
+          <div class="service-icon" style="font-size: 3rem; color: #00ffff; margin-bottom: 1rem;"><i class='bx bxl-java'></i></div>
+          <h3 style="font-size: 1.8rem; margin-bottom: 1rem;">Java & Python</h3>
+          <p style="font-size: 1.4rem; color: #ccc; margin-bottom: 1.5rem;">Backend logic, GUI apps, and scripting automation.</p>
+          <a href="{{ url_for('java_projects') }}" class="btn">View Java/Py</a>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="testimonials" id="testimonials">
+      <div class="section-header">
+        <h2 class="section-title"><span>Testimonials</span></h2>
+        <div class="section-divider"></div>
+      </div>
+
+      <div id="testimonialList" class="testimonial-list">
+        {% for review in testimonials %}
+        <div class="testimonial-card">
+            
+            <div class="t-header">
+                <div class="t-avatar">
+                    {{ review.name[0] | upper }}
+                </div>
+                <div class="t-info">
+                    <h3 class="t-name">{{ review.name }}</h3>
+                    <span class="t-role">{{ review.role }}</span>
+                </div>
+            </div>
+
+            <p class="t-msg">"{{ review.message }}"</p>
+            
+            <div class="t-stars">
+                {% for i in range(review.rating|default(5)|int) %}
+                    <i class="bx bxs-star"></i>
+                {% endfor %}
+            </div>
+
+        </div>
+        {% else %}
+        <p style="text-align:center; color:#ccc; width: 100%; font-size: 1.6rem;">No reviews yet. Be the first to add one! 🚀</p>
+        {% endfor %}
+      </div>
+    </section>
+
+    <section class="add-review">
+      <h2>Add Your Review</h2>
+      
+      <form action="/add_review" method="POST" id="reviewForm">
+        <div class="form-group"><label>Full Name</label><input type="text" name="name" required placeholder="Your Name" /></div>
+        <div class="form-group"><label>Email</label><input type="email" name="email" required placeholder="Your Email" /></div>
+        <div class="form-group"><label>Occupation</label><input type="text" name="role" required placeholder="Your Occupation" /></div>
+        <div class="form-group"><label>Your Review</label><textarea name="message" required placeholder="Write your review..." rows="4"></textarea></div>
+
+        <div class="form-group rating-group">
+          <label>Your Rating:</label>
+          <div class="rating-stars" id="starContainer">
+            <i class="bx bxs-star star" data-value="1" style="font-size: 2rem; cursor: pointer; color: #555;"></i>
+            <i class="bx bxs-star star" data-value="2" style="font-size: 2rem; cursor: pointer; color: #555;"></i>
+            <i class="bx bxs-star star" data-value="3" style="font-size: 2rem; cursor: pointer; color: #555;"></i>
+            <i class="bx bxs-star star" data-value="4" style="font-size: 2rem; cursor: pointer; color: #555;"></i>
+            <i class="bx bxs-star star" data-value="5" style="font-size: 2rem; cursor: pointer; color: #555;"></i>
+          </div>
+          <input type="hidden" name="rating" id="ratingInput" value="5">
+        </div>
+
+        <button type="submit" class="btn" style="margin-top: 1rem;">Submit Review</button>
+      </form>
+    </section>
+
+    <section class="contact" id="contact">
+       <div class="section-header">
+         <h2 class="section-title">Get In <span>Touch</span></h2>
+       </div>
+       <form action="https://api.web3forms.com/submit" method="POST" class="contact-form">
+        <input type="hidden" name="access_key" value="5c0ec63e-96a9-44ba-b68d-6c0c130b48b3" />
+        <div class="input-box"><input type="text" name="name" placeholder="Your Name" required style="width: 100%; padding: 1.5rem; background: rgba(255,255,255,0.05); border: 1px solid #00ffff; color: white; margin-bottom: 1rem; border-radius: 5px;"></div>
+        <div class="input-box"><input type="email" name="email" placeholder="Your Email" required style="width: 100%; padding: 1.5rem; background: rgba(255,255,255,0.05); border: 1px solid #00ffff; color: white; margin-bottom: 1rem; border-radius: 5px;"></div>
+        <div class="input-box"><textarea name="message" rows="5" placeholder="Your Message" required style="width: 100%; padding: 1.5rem; background: rgba(255,255,255,0.05); border: 1px solid #00ffff; color: white; margin-bottom: 1rem; border-radius: 5px;"></textarea></div>
+        <button type="submit" class="btn">Send Message</button>
+      </form>
+    </section>
+
+    <footer class="footer">
+      <div class="footer-content" style="text-align: center; display: flex; flex-direction: column; align-items: center; gap: 1.5rem;">
+        
+        <div class="social-icons">
+             <a href="https://www.linkedin.com/in/shobhit-saxena-1219-s" target="_blank"><i class='bx bxl-linkedin'></i></a>
+             <a href="https://github.com/devss1219" target="_blank"><i class='bx bxl-github'></i></a>
+             <a href="https://www.instagram.com/shobhitsaxena07" target="_blank"><i class='bx bxl-instagram'></i></a>
+        </div>
+
+        <div class="footer-bottom">
+          <p>&copy; <span id="year">2026</span> {{ name }}. All rights reserved.</p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+    
+    <script>
+      // Year Update
+      document.getElementById("year").textContent = new Date().getFullYear();
+
+      // Star Rating Logic
+      const stars = document.querySelectorAll('.star');
+      const ratingInput = document.getElementById('ratingInput');
+
+      stars.forEach(star => {
+        star.addEventListener('click', function() {
+          const value = this.getAttribute('data-value');
+          ratingInput.value = value;
+          
+          stars.forEach(s => {
+            if(s.getAttribute('data-value') <= value) {
+              s.style.color = 'gold';
+            } else {
+              s.style.color = '#555';
+            }
+          });
+        });
+      });
+    </script>
+  </body>
+</html>
